@@ -533,7 +533,7 @@ const WeatherApp = ({ setWeatherCondition, setIsNight }) => {
       )}
 
       {showTripPlanner && (
-        <TripPlanner onClose={() => setShowTripPlanner(false)} />
+        <TripPlanner onClose={() => setShowTripPlanner(false)} user={user} StorageHelper={StorageHelper} />
       )}
     </>
   );
