@@ -330,22 +330,15 @@ const WeatherApp = ({ setWeatherCondition, setIsNight }) => {
         
         try {
           // Use Open-Meteo geocoding to get city name
-          const geoResponse = await fetch(
-            `https://geocoding-api.open-meteo.com/v1/search?latitude=${latitude}&longitude=${longitude}&count=1&language=en&format=json`
-          );
-          const geoData = await geoResponse.json();
-          
-          if (geoData.results && geoData.results[0]) {
-            const city = {
-              name: geoData.results[0].name,
-              country: geoData.results[0].country,
-              latitude: latitude,
-              longitude: longitude,
-              admin1: geoData.results[0].admin1
-            };
-            
-            console.log('Detected city:', city);
-            selectCity(city);
+          const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`);
+          const geo = await res.json();
+          selectCity({
+                name: geo.city || geo.locality || 'My location',
+                country: geo.countryName,
+                admin1: geo.principalSubdivision,
+                latitude,
+                longitude
+            });
           } else {
             setLocationError("Could not determine city name");
           }
